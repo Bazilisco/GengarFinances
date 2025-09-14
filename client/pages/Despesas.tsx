@@ -6,7 +6,6 @@ import {
   Card,
   CardContent,
   Typography,
-  TextField,
   Button,
   MenuItem,
   List,
@@ -19,6 +18,7 @@ import {
   Alert,
   Snackbar,
 } from "@mui/material";
+import { CampoMoeda } from "../components/forms/CampoMoeda";
 import {
   Add as AddIcon,
   Delete as DeleteIcon,
@@ -53,7 +53,7 @@ export default function Despesas() {
   } = useDadosFinanceiros();
 
   const [formulario, setFormulario] = useState({
-    valor: "",
+    valorCentavos: 0,
     descricao: "",
     categoria: "outros" as CategoriaDespesa,
     data: obterDataAtualFormatada(),
@@ -89,20 +89,20 @@ export default function Despesas() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formulario.valor || !formulario.descricao) return;
+    if (!formulario.valorCentavos || !formulario.descricao) return;
 
     setCarregando(true);
 
     try {
       adicionarDespesa({
-        valor: parseFloat(formulario.valor),
+        valor: formulario.valorCentavos / 100,
         descricao: formulario.descricao,
         categoria: formulario.categoria,
         data: criarDataDeInput(formulario.data),
       });
 
       setFormulario({
-        valor: "",
+        valorCentavos: 0,
         descricao: "",
         categoria: "outros",
         data: obterDataAtualFormatada(),
@@ -191,33 +191,14 @@ export default function Despesas() {
                     onSubmit={handleSubmit}
                     sx={{ "& > *": { mb: 2 } }}
                   >
-                    <TextField
+                    <CampoMoeda
                       fullWidth
                       label="Valor (R$)"
-                      type="number"
-                      inputProps={{ step: "0.01", min: "0" }}
-                      value={formulario.valor}
-                      onChange={(e) =>
-                        setFormulario({ ...formulario, valor: e.target.value })
+                      value={formulario.valorCentavos}
+                      onChange={(valor) =>
+                        setFormulario({ ...formulario, valorCentavos: valor })
                       }
                       required
-                      sx={{
-                        "& .MuiOutlinedInput-root": {
-                          color: "white",
-                          "& fieldset": {
-                            borderColor: "rgba(150, 84, 255, 0.3)",
-                          },
-                          "&:hover fieldset": {
-                            borderColor: "rgba(150, 84, 255, 0.5)",
-                          },
-                          "&.Mui-focused fieldset": {
-                            borderColor: "#9654FF",
-                          },
-                        },
-                        "& .MuiInputLabel-root": {
-                          color: "rgba(255,255,255,0.7)",
-                        },
-                      }}
                     />
 
                     <TextField
