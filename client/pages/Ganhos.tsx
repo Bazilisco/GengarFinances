@@ -193,7 +193,10 @@ export default function Ganhos() {
                       label="Valor (R$)"
                       value={formulario.valorCentavos}
                       onChange={(valor) =>
-                        setFormulario((prev) => ({ ...prev, valorCentavos: valor }))
+                        setFormulario((prev) => ({
+                          ...prev,
+                          valorCentavos: valor,
+                        }))
                       }
                       required
                     />
@@ -280,7 +283,10 @@ export default function Ganhos() {
                       type="date"
                       value={formulario.data}
                       onChange={(e) =>
-                        setFormulario((prev) => ({ ...prev, data: e.target.value }))
+                        setFormulario((prev) => ({
+                          ...prev,
+                          data: e.target.value,
+                        }))
                       }
                       InputLabelProps={{ shrink: true }}
                       required
