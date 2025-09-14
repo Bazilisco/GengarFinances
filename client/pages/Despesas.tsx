@@ -196,7 +196,7 @@ export default function Despesas() {
                       label="Valor (R$)"
                       value={formulario.valorCentavos}
                       onChange={(valor) =>
-                        setFormulario({ ...formulario, valorCentavos: valor })
+                        setFormulario((prev) => ({ ...prev, valorCentavos: valor }))
                       }
                       required
                     />
@@ -206,10 +206,10 @@ export default function Despesas() {
                       label="Descrição"
                       value={formulario.descricao}
                       onChange={(e) =>
-                        setFormulario({
-                          ...formulario,
+                        setFormulario((prev) => ({
+                          ...prev,
                           descricao: e.target.value,
-                        })
+                        }))
                       }
                       required
                       sx={{
@@ -237,10 +237,10 @@ export default function Despesas() {
                       label="Categoria"
                       value={formulario.categoria}
                       onChange={(e) =>
-                        setFormulario({
-                          ...formulario,
+                        setFormulario((prev) => ({
+                          ...prev,
                           categoria: e.target.value as CategoriaDespesa,
-                        })
+                        }))
                       }
                       sx={{
                         "& .MuiOutlinedInput-root": {
@@ -283,7 +283,7 @@ export default function Despesas() {
                       type="date"
                       value={formulario.data}
                       onChange={(e) =>
-                        setFormulario({ ...formulario, data: e.target.value })
+                        setFormulario((prev) => ({ ...prev, data: e.target.value }))
                       }
                       InputLabelProps={{ shrink: true }}
                       required
@@ -313,10 +313,10 @@ export default function Despesas() {
                       rows={2}
                       value={formulario.observacao || ""}
                       onChange={(e) =>
-                        setFormulario({
-                          ...formulario,
+                        setFormulario((prev) => ({
+                          ...prev,
                           observacao: e.target.value,
-                        })
+                        }))
                       }
                       placeholder="Ex: Almoço no restaurante perto do trabalho"
                       sx={{
@@ -367,10 +367,10 @@ export default function Despesas() {
                             if (file) {
                               const reader = new FileReader();
                               reader.onload = (event) => {
-                                setFormulario({
-                                  ...formulario,
+                                setFormulario((prev) => ({
+                                  ...prev,
                                   comprovante: event.target?.result as string,
-                                });
+                                }));
                               };
                               reader.readAsDataURL(file);
                             }
@@ -393,10 +393,10 @@ export default function Despesas() {
                           <Button
                             size="small"
                             onClick={() =>
-                              setFormulario({
-                                ...formulario,
+                              setFormulario((prev) => ({
+                                ...prev,
                                 comprovante: undefined,
-                              })
+                              }))
                             }
                             sx={{ display: "block", mt: 1, color: "#F44336" }}
                           >
