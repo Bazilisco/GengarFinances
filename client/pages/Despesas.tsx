@@ -19,6 +19,7 @@ import {
   Alert,
   Snackbar,
 } from "@mui/material";
+import { CampoMoeda } from "../components/forms/CampoMoeda";
 import {
   Add as AddIcon,
   Delete as DeleteIcon,
@@ -53,7 +54,7 @@ export default function Despesas() {
   } = useDadosFinanceiros();
 
   const [formulario, setFormulario] = useState({
-    valor: "",
+    valorCentavos: 0,
     descricao: "",
     categoria: "outros" as CategoriaDespesa,
     data: obterDataAtualFormatada(),
@@ -89,20 +90,20 @@ export default function Despesas() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formulario.valor || !formulario.descricao) return;
+    if (!formulario.valorCentavos || !formulario.descricao) return;
 
     setCarregando(true);
 
     try {
       adicionarDespesa({
-        valor: parseFloat(formulario.valor),
+        valor: formulario.valorCentavos / 100,
         descricao: formulario.descricao,
         categoria: formulario.categoria,
         data: criarDataDeInput(formulario.data),
       });
 
       setFormulario({
-        valor: "",
+        valorCentavos: 0,
         descricao: "",
         categoria: "outros",
         data: obterDataAtualFormatada(),
@@ -191,33 +192,17 @@ export default function Despesas() {
                     onSubmit={handleSubmit}
                     sx={{ "& > *": { mb: 2 } }}
                   >
-                    <TextField
+                    <CampoMoeda
                       fullWidth
                       label="Valor (R$)"
-                      type="number"
-                      inputProps={{ step: "0.01", min: "0" }}
-                      value={formulario.valor}
-                      onChange={(e) =>
-                        setFormulario({ ...formulario, valor: e.target.value })
+                      value={formulario.valorCentavos}
+                      onChange={(valor) =>
+                        setFormulario((prev) => ({
+                          ...prev,
+                          valorCentavos: valor,
+                        }))
                       }
                       required
-                      sx={{
-                        "& .MuiOutlinedInput-root": {
-                          color: "white",
-                          "& fieldset": {
-                            borderColor: "rgba(150, 84, 255, 0.3)",
-                          },
-                          "&:hover fieldset": {
-                            borderColor: "rgba(150, 84, 255, 0.5)",
-                          },
-                          "&.Mui-focused fieldset": {
-                            borderColor: "#9654FF",
-                          },
-                        },
-                        "& .MuiInputLabel-root": {
-                          color: "rgba(255,255,255,0.7)",
-                        },
-                      }}
                     />
 
                     <TextField
@@ -225,10 +210,10 @@ export default function Despesas() {
                       label="Descrição"
                       value={formulario.descricao}
                       onChange={(e) =>
-                        setFormulario({
-                          ...formulario,
+                        setFormulario((prev) => ({
+                          ...prev,
                           descricao: e.target.value,
-                        })
+                        }))
                       }
                       required
                       sx={{
@@ -256,10 +241,10 @@ export default function Despesas() {
                       label="Categoria"
                       value={formulario.categoria}
                       onChange={(e) =>
-                        setFormulario({
-                          ...formulario,
+                        setFormulario((prev) => ({
+                          ...prev,
                           categoria: e.target.value as CategoriaDespesa,
-                        })
+                        }))
                       }
                       sx={{
                         "& .MuiOutlinedInput-root": {
@@ -302,7 +287,10 @@ export default function Despesas() {
                       type="date"
                       value={formulario.data}
                       onChange={(e) =>
-                        setFormulario({ ...formulario, data: e.target.value })
+                        setFormulario((prev) => ({
+                          ...prev,
+                          data: e.target.value,
+                        }))
                       }
                       InputLabelProps={{ shrink: true }}
                       required
@@ -332,10 +320,10 @@ export default function Despesas() {
                       rows={2}
                       value={formulario.observacao || ""}
                       onChange={(e) =>
-                        setFormulario({
-                          ...formulario,
+                        setFormulario((prev) => ({
+                          ...prev,
                           observacao: e.target.value,
-                        })
+                        }))
                       }
                       placeholder="Ex: Almoço no restaurante perto do trabalho"
                       sx={{
@@ -386,10 +374,10 @@ export default function Despesas() {
                             if (file) {
                               const reader = new FileReader();
                               reader.onload = (event) => {
-                                setFormulario({
-                                  ...formulario,
+                                setFormulario((prev) => ({
+                                  ...prev,
                                   comprovante: event.target?.result as string,
-                                });
+                                }));
                               };
                               reader.readAsDataURL(file);
                             }
@@ -412,10 +400,10 @@ export default function Despesas() {
                           <Button
                             size="small"
                             onClick={() =>
-                              setFormulario({
-                                ...formulario,
+                              setFormulario((prev) => ({
+                                ...prev,
                                 comprovante: undefined,
-                              })
+                              }))
                             }
                             sx={{ display: "block", mt: 1, color: "#F44336" }}
                           >
